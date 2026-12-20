@@ -24,14 +24,14 @@ extension ProgressLog {
       ? [
         "From photons to galaxies", "Read the traces of our past", "Reconstruct lost worlds",
         "Weigh evidence and uncertainty", "Explore memory and behaviour", "Read NASA headlines",
-        "Visit public observation services", "Explore research sites", "Professor · setup status",
+        "Visit public observation services", "Explore research sites", "On-device professor",
       ]
       : [
         "Vom Photon zur Galaxie", "Spuren unserer Vorfahren lesen",
         "Vergangene Welten rekonstruieren", "Spuren bewerten, Fehler erkennen",
         "Gedächtnis und Verhalten verstehen", "Schlagzeilen der NASA lesen",
         "Öffentliche Beobachtungsdienste", "Forschungsorte auf der Weltkarte",
-        "KI-Professor · Einrichtungsstatus",
+        "KI-Professor auf dem Gerät",
       ]
   }
   func progress(_ subject: Int) -> Double {

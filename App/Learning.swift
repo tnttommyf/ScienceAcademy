@@ -173,6 +173,7 @@ struct Reader: View {
           Text(right ? l.t("Richtig", "Correct") : l.t("Lösung · ", "Solution · ") + item.answer)
             .bold().foregroundStyle(l.color(1))
           Text(item.reason)
+          NavigationLink(l.t("KI-Professor fragen","Ask professor")) {Professor(context:item)}
           if !right {
             Button(
               path && attempt.hearts == 0

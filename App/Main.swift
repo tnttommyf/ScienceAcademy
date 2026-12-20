@@ -58,6 +58,7 @@ final class Store: ObservableObject {
     {
       var snapshot = log
       snapshot.photos = [:]
+      snapshot.history=nil; snapshot.favorites=nil; snapshot.cached=nil
       try JSONEncoder().encode(snapshot).write(
         to: folder.appending(path: "summary"), options: .atomic)
       WidgetCenter.shared.reloadAllTimelines()

@@ -47,8 +47,8 @@ struct Settings: View {
               Button(l.t("Importieren", "Import")) { importing = true }
               Text(
                 l.t(
-                  "Die JSON-Datei enthält auch eigene Bilder. Bitte sicher aufbewahren.",
-                  "JSON includes your images. Store it securely."))
+                  "Die JSON-Datei enthält auch Verlauf und eigene Bilder. Bitte sicher aufbewahren.",
+                  "JSON includes chat history and your images. Store it securely."))
             case 3:
               Stepper("\(l.goal) min", value: $s.log.goal, in: 5...180, step: 5)
               Text(

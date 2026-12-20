@@ -64,21 +64,6 @@ struct Orbit: UIViewRepresentable {
     v.scene?.isPaused = !rotate
   }
 }
-struct Professor: View {
-  @EnvironmentObject var s: Store
-  var body: some View {
-    let l = s.log
-    VStack(spacing: 24) {
-      Image(systemName: "sparkles").font(.largeTitle).foregroundStyle(l.color(1))
-      Text(
-        l.t(
-          "Der KI-Professor ist nicht verbunden. Es werden keine Fragen übertragen.",
-          "AI is offline. No questions are sent."))
-      NavigationLink(l.t("Offline-Bibliothek durchsuchen", "Search offline library")) { Library() }
-    }.padding().frame(maxWidth: .infinity, maxHeight: .infinity).paper(l).navigationTitle(
-      "Science AI")
-  }
-}
 struct Live: View {
   @EnvironmentObject var s: Store
   var body: some View {

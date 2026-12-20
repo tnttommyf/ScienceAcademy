@@ -37,6 +37,7 @@ struct ProgressLog: Codable, Equatable {
   var shades: [Int: Double]?
   var daily: Bool?
   var favorites: [Story]?
+  var history: [Exchange]?
   var cached: [Story]?
   func motif(_ i: Int, date: Date = Date()) -> Int {
     let n = min(3, max(0, choices?[i] ?? 0))
@@ -122,4 +123,10 @@ func ordered(_ items: [String], english: Bool) -> [Int] {
       items[$1], options: [.caseInsensitive, .diacriticInsensitive],
       locale: Locale(identifier: english ? "en" : "de")) == .orderedAscending
   }
+}
+
+struct Exchange: Identifiable, Codable, Equatable {
+  var id = UUID()
+  let query: String
+  let response: String
 }
