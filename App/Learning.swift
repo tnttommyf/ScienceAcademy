@@ -12,6 +12,7 @@ struct Subject: View {
         l.t("Lernpfad", "Path"), l.t("Wissensbibliothek", "Library"),
         l.t("Lernkarten", "Flashcards"), l.t("Fehlertraining", "Review"),
         l.t("KI-Professor", "AI professor"),
+        l.t("Wissenschaft zum Anhören", "Audio lessons"),
       ]
         + (i == 0
           ? [
@@ -25,9 +26,10 @@ struct Subject: View {
       case 2: Cards(i: i)
       case 3: Library(i: i, review: true)
       case 4: Professor()
-      case 5 where i == 0: Lab()
-      case 6: Periodic()
-      case 7: Planetarium()
+      case 5: Listening(i: i)
+      case 6 where i == 0: Lab()
+      case 7: Periodic()
+      case 8: Planetarium()
       default: Calculator(laws: i == 0 ? [.light, .orbit, .time] : i == 1 ? [.decay] : [.odds])
       }
     }

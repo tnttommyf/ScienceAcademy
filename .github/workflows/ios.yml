@@ -13,6 +13,7 @@ jobs:
           persist-credentials: false
       - run: bash Tests/run.sh
       - run: brew install xcodegen
+      - run: sips -z 1024 1024 icon-source.png --out Media/Assets.xcassets/AppIcon.appiconset/Icon.png
       - run: xcodegen generate
       - name: Build unsigned iPhone app
         run: |

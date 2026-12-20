@@ -26,6 +26,7 @@ struct Settings: View {
       labels: [
         "Design", l.t("Sprache", "Language"), l.t("Datensicherung", "Backup"),
         l.t("Lernziele & Streak", "Goals & streak"), l.t("Datenschutz", "Privacy"),
+        l.t("Benachrichtigungen", "Notifications"),
         l.t("Offline-Inhalte", "Offline content"),
       ]
     ) { i in
@@ -54,6 +55,7 @@ struct Settings: View {
                 l.t(
                   "5 aktive Minuten pro Tag für den Streak. Nach 15 Sekunden ohne Berührung pausiert die Lektionszeit.",
                   "5 active minutes per day. Lesson time pauses after 15 seconds without touch."))
+            case 5: Reminder()
             case 4:
               Text(
                 l.t(

@@ -73,6 +73,7 @@ final class Store: ObservableObject {
 
 @main struct AcademyApp: App {
   @StateObject var store = Store()
+  @StateObject var narration = Narrator()
   var body: some Scene {
     WindowGroup {
       let l = store.log
@@ -91,7 +92,9 @@ final class Store: ObservableObject {
           Label(l.t("Optionen", "Options"), systemImage: "gearshape")
         }
       }
-      .environmentObject(store).preferredColorScheme(.dark).tint(l.color(1))
+      .environmentObject(store).environmentObject(narration).preferredColorScheme(.dark).tint(
+        l.color(1)
+      )
       .environment(\.locale, Locale(identifier: l.english ? "en" : "de"))
       .font(.system(size: l.scale))
       .transaction { if !l.motion { $0.disablesAnimations = true } }

@@ -86,6 +86,9 @@ struct ProgressLog: Codable, Equatable {
   }
   static func restore(_ data: Data) throws -> Self {
     let s = try JSONDecoder().decode(Self.self, from: data)
+    guard (s.shades ?? [:]).values.allSatisfy({ (-0.4...0.4).contains($0) }),
+      ((s.cached ?? []) + (s.favorites ?? [])).allSatisfy({ $0.id.scheme == "https" })
+    else { throw CocoaError(.fileReadCorruptFile) }
     guard s.order.sorted() == Array(0...8), (0..<12).contains(s.theme),
       (0..<12).contains(s.widgetTheme),
       (5...180).contains(s.goal), (14...26).contains(s.scale), (-0.4...0.4).contains(s.brightness),
