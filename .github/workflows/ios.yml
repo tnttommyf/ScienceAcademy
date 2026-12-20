@@ -8,7 +8,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - run: bash Tests/run.sh
@@ -25,8 +25,11 @@ jobs:
           zip -qr ScienceAcademy-unsigned.ipa Payload
           rm -rf Payload/ScienceAcademy.app/PlugIns
           zip -qr ScienceAcademy-app-only.ipa Payload
+          python3 Tests/package.py ScienceAcademy-app-only.ipa ScienceAcademy.zip
       - uses: actions/upload-artifact@v4
         with:
           name: ScienceAcademy-iOS
-          path: '*.ipa'
+          path: |
+            ScienceAcademy.zip
+            ScienceAcademy-unsigned.ipa
           if-no-files-found: error

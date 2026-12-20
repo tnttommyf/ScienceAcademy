@@ -2,7 +2,8 @@ import SwiftUI
 
 struct Periodic: View {
   @EnvironmentObject var s: Store
-  @State var query = "", family = ""
+  @State var query = ""
+  @State var family = ""
   @State var selected = Set<Int>()
   static let elements =
     Bundle.main.url(forResource: "elements", withExtension: "json").flatMap {

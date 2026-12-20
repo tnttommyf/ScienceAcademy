@@ -16,7 +16,8 @@ struct Backup: FileDocument {
 }
 struct Settings: View {
   @EnvironmentObject var s: Store
-  @State var importing = false, exporting = false
+  @State var importing = false
+  @State var exporting = false
   @State var pending: ProgressLog?
   var body: some View {
     let l = s.log
