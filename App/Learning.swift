@@ -14,7 +14,10 @@ struct Subject: View {
         l.t("KI-Professor", "AI professor"),
       ]
         + (i == 0
-          ? [l.t("Virtuelles Labor", "Virtual lab"), l.t("Periodensystem", "Periodic table")] : [])
+          ? [
+            l.t("Virtuelles Labor", "Virtual lab"), l.t("Periodensystem", "Periodic table"),
+            l.t("Virtuelles Planetarium", "Planetarium"),
+          ] : []) + ([0, 1, 3].contains(i) ? [l.t("Formelsammlung", "Formula book")] : [])
     ) { j in
       switch j {
       case 0: Paths(i: i)
@@ -22,8 +25,10 @@ struct Subject: View {
       case 2: Cards(i: i)
       case 3: Library(i: i, review: true)
       case 4: Professor()
-      case 5: Lab()
-      default: Periodic()
+      case 5 where i == 0: Lab()
+      case 6: Periodic()
+      case 7: Planetarium()
+      default: Calculator(laws: i == 0 ? [.light, .orbit, .time] : i == 1 ? [.decay] : [.odds])
       }
     }
   }

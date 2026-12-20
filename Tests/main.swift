@@ -68,3 +68,20 @@ precondition(
     && Element.grid.flatMap { $0 }.filter { $0 != 0 }.sorted() == Array(1...118))
 precondition(elements[78].symbol == "Au" && elements[78].name(false) == "Gold")
 print("Periodic table: all 118 entries verified for placement and schema")
+for law in Law.allCases {
+  let v=law.inputs
+  precondition(law.value(v.3,v.4) != nil && law.value(-1,1) == nil)
+}
+precondition(Law.time.value(1,1) == nil && Law.time.value(1,0.6) == 1.25)
+precondition(Law.decay.value(100,11460) == 25 && Law.orbit.value(1,0) == nil)
+for p in Planet.all { precondition(abs(p.angle(p.days)-2 * .pi)<0.00001) }
+for subject in 0..<5 {
+  let levels = catalog.filter { $0.subject == subject }
+  precondition(Set(levels.map(\.stage)) == Set(1...5))
+  var student = ProgressLog()
+  for lesson in levels {
+    precondition(student.unlocked(lesson, in:catalog))
+    student.record(lesson, success:true, path:true, all:catalog)
+  }
+  precondition(student.done.count == levels.count)
+}

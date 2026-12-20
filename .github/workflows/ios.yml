@@ -26,10 +26,19 @@ jobs:
           rm -rf Payload/ScienceAcademy.app/PlugIns
           zip -qr ScienceAcademy-app-only.ipa Payload
           python3 Tests/package.py ScienceAcademy-app-only.ipa ScienceAcademy.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ScienceAcademy-iOS
           path: |
             ScienceAcademy.zip
             ScienceAcademy-unsigned.ipa
           if-no-files-found: error
+      - name: Simulator launch checks
+        run: |
+          set -eu
+          xcodebuild -quiet -scheme ScienceAcademy -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath sim CODE_SIGNING_ALLOWED=NO build
+          python3 Tests/simulator.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Simulator
+          path: 'phone*.png'
