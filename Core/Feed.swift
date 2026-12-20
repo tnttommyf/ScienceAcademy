@@ -3,7 +3,7 @@ import Foundation
 #if canImport(FoundationXML)
   import FoundationXML
 #endif
-struct Story: Identifiable {
+struct Story: Identifiable, Codable, Equatable {
   let title: String, id: URL, date: String
 }
 final class Feed: NSObject, XMLParserDelegate {

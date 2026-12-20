@@ -151,8 +151,30 @@ struct Design: View {
             }
             Banner(i: index, l: l)
             if i == 3 {
-              Slider(value: $s.log.brightness, in: -0.4...0.4)
+              Slider(
+                value: Binding(
+                  get: { l.shades?[index] ?? l.brightness },
+                  set: { value in
+                    var values = l.shades ?? [:]
+                    values[index] = value
+                    s.log.shades = values
+                  }), in: -0.4...0.4)
             } else {
+              Toggle(
+                l.t("Täglicher Wechsel", "Daily rotation"),
+                isOn: Binding(get: { l.daily ?? false }, set: { s.log.daily = $0 }))
+              Picker(
+                l.t("Motiv", "Image"),
+                selection: Binding(
+                  get: { l.choices?[index] ?? 0 },
+                  set: { value in
+                    var values = l.choices ?? [:]
+                    values[index] = value
+                    s.log.choices = values
+                    s.log.photos[index] = nil
+                  })
+              ) { ForEach(0..<4, id: \.self) { j in Text(String(j + 1)).tag(j) } }.pickerStyle(
+                .segmented)
               PhotosPicker(selection: $photo, matching: .images) {
                 Text(l.t("Foto wählen", "Choose photo"))
               }
@@ -167,7 +189,11 @@ struct Design: View {
                   s.log.photos[target] = small.jpegData(compressionQuality: 0.82)
                 }
               }
-              Button(l.t("Original", "Restore")) { s.log.photos[index] = nil }
+              Button(l.t("Original", "Restore")) {
+                s.log.photos[index] = nil
+                s.log.choices?[index] = 0
+                s.log.shades?[index] = nil
+              }
             }
           case 4:
             ForEach(l.order, id: \.self) { j in Text(l.titles[j]) }.onMove { a, b in
@@ -178,6 +204,7 @@ struct Design: View {
             Button("Cosmic Blue") {
               s.log.theme = 0
               s.log.brightness = 0
+              s.log.shades = nil
               s.log.scale = 17
               s.log.motion = true
             }

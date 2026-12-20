@@ -125,6 +125,21 @@ struct Banner: View {
       }
     }
   }()
+  static let extra: [UIImage] = {
+    guard let a = UIImage(named: "motifs")?.cgImage else { return [] }
+    return (0..<27).compactMap { j in
+      let x = j % 3 * a.width / 3
+      let y = j / 3 * a.height / 9
+      let rect = CGRect(x: x + 3, y: y + 5, width: a.width / 3 - 6, height: a.height / 9 - 10)
+      return a.cropping(to: rect).map { UIImage(cgImage: $0) }
+    }
+  }()
+  var image: UIImage? {
+    if let photo = l.photos[i], let custom = UIImage(data: photo) { return custom }
+    let n = l.motif(i)
+    if n > 0 && Self.extra.count == 27 { return Self.extra[i * 3 + n - 1] }
+    return Self.art.count == 9 ? Self.art[i] : nil
+  }
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
       Spacer(minLength: 65)
@@ -142,12 +157,10 @@ struct Banner: View {
       )
       .background {
         GeometryReader { g in
-          if let p = l.photos[i].flatMap({ UIImage(data: $0) })
-            ?? (Self.art.count == 9 ? Self.art[i] : nil)
-          {
+          if let p = image {
             Image(uiImage: p).resizable().scaledToFill().frame(
               width: g.size.width, height: g.size.height
-            ).brightness(l.brightness)
+            ).brightness(l.shades?[i] ?? l.brightness)
           }
         }
       }.clipShape(RoundedRectangle(cornerRadius: 21))

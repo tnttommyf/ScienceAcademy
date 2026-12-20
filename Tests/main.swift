@@ -85,3 +85,8 @@ for subject in 0..<5 {
   }
   precondition(student.done.count == levels.count)
 }
+var design = ProgressLog()
+design.daily=true
+for b in 0..<9 {
+  precondition(Set((0..<4).map { design.motif(b,date:day($0)) }).count == 4)
+}

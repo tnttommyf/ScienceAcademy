@@ -126,6 +126,7 @@ struct Tracker: View {
 }
 struct News: View {
   @EnvironmentObject var s: Store
+  @State var saved = false
   @State var articles = [Story]()
   @State var failure = ""
   func refresh() async {
@@ -136,13 +137,15 @@ struct News: View {
         throw URLError(.badServerResponse)
       }
       articles = try readFeed(data)
+      s.log.cached = articles
       failure = ""
     } catch { failure = error.localizedDescription }
   }
   var body: some View {
     List {
       if !failure.isEmpty { Text(failure) } else if articles.isEmpty { ProgressView() }
-      ForEach(articles) { story in
+      Toggle(s.log.t("Gespeicherte Meldungen", "Saved stories"), isOn: $saved)
+      ForEach(saved ? (s.log.favorites ?? []) : articles) { story in
         VStack(alignment: .leading, spacing: 12) {
           Link(story.title, destination: story.id)
           Text("NASA · " + story.date).font(.caption)
@@ -153,11 +156,30 @@ struct News: View {
               Image(systemName: "speaker.wave.2")
             }
             Spacer()
+            Button {
+              var list = s.log.favorites ?? []
+              if list.contains(story) {
+                list.removeAll { $0.id == story.id }
+              } else {
+                list.append(story)
+              }
+              s.log.favorites = list
+            } label: {
+              Image(
+                systemName: (s.log.favorites ?? []).contains(story) ? "bookmark.fill" : "bookmark")
+            }
             ShareLink(item: story.id)
           }.buttonStyle(.borderless)
         }
       }.listRowBackground(s.log.color(2))
-    }.paper(s.log).navigationTitle("Science News").task { await refresh() }.refreshable {
+    }.paper(s.log).navigationTitle("Science News").task {
+      articles = s.log.cached ?? []
+      await refresh()
+      while !Task.isCancelled {
+        do { try await Task.sleep(for: .seconds(1800)) } catch { break }
+        await refresh()
+      }
+    }.refreshable {
       await refresh()
     }
   }

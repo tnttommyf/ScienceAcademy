@@ -33,6 +33,16 @@ struct ProgressLog: Codable, Equatable {
   var done = Set<String>(), marked = Set<String>(), missed = Set<String>()
   var correct = 0, errors = 0, last = ""
   var seconds = [String: Int]()
+  var choices: [Int: Int]?
+  var shades: [Int: Double]?
+  var daily: Bool?
+  var favorites: [Story]?
+  var cached: [Story]?
+  func motif(_ i: Int, date: Date = Date()) -> Int {
+    let n = min(3, max(0, choices?[i] ?? 0))
+    return daily == true
+      ? (n + (Self.calendar.ordinality(of: .day, in: .era, for: date) ?? 0)) % 4 : n
+  }
   var photos = [Int: Data]()
   var xp: Int { done.count * 25 }
   func unlocked(_ lesson: Lesson, in all: [Lesson]) -> Bool {
