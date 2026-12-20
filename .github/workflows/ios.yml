@@ -1,0 +1,32 @@
+name: iOS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash Tests/run.sh
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build unsigned iPhone app
+        run: |
+          set -o pipefail
+          xcodebuild -quiet -scheme ScienceAcademy -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/ScienceAcademy.app Payload/
+          test -x Payload/ScienceAcademy.app/ScienceAcademy
+          test -d Payload/ScienceAcademy.app/PlugIns/AcademyWidget.appex
+          zip -qr ScienceAcademy-unsigned.ipa Payload
+          rm -rf Payload/ScienceAcademy.app/PlugIns
+          zip -qr ScienceAcademy-app-only.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScienceAcademy-iOS
+          path: '*.ipa'
+          if-no-files-found: error
